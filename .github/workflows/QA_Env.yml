@@ -1,31 +1,22 @@
 name: CI
-
-on:
-  push:
-    branches: [ main, feature/** ]
-  pull_request:
-    branches: [ main ]
+on: [push, pull_request]
 
 jobs:
   test:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
-
-      - name: Set up Node
-        uses: actions/setup-node@v3
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: 18
+          node-version: 20
 
-      - name: Install dependencies
-        run: npm ci
+      - run: npm ci   # installs dependencies
 
-      - name: Start server
-        run: |
-          npm run start &
-          npx wait-on http://localhost:3000  # waits until app is ready
+      # Start your existing start script in the background
+      - run: npm run start &
 
-      - name: Run tests
-        run: npm test
+      # Wait for the app to be ready on port 3000
+      - run: npx wait-on http://localhost:3000
+
+      # Run cucumber tests
+      - run: npm test
