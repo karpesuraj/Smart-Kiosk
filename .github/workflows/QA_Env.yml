@@ -15,8 +15,7 @@ jobs:
       # Start your existing start script in the background
       - run: npm run start &
 
-      # Wait for the app to be ready on port 3000
-      - run: npx wait-on http://localhost:3000
+    
 
       # Run cucumber tests
       - run: npm test
