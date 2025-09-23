@@ -15,7 +15,5 @@ jobs:
       # Start your existing start script in the background
       - run: npm run start &
 
-    
-
       # Run cucumber tests
       - run: npm test
